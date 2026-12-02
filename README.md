@@ -4,6 +4,8 @@
 
 Built for the QoreChain “Build Before Q-Day” fest, **Quantum Pass** category. Testnet only (`qorechain-diana`, EVM chain 9800).
 
+**Live demo:** [pnyx-six.vercel.app](https://pnyx-six.vercel.app) · **Network:** QoreChain testnet (`qorechain-diana`, EVM chain id 9800) · **Licence:** MIT
+
 ## 1. What's at stake
 
 On the QoreChain testnet, proposals 52 and 54 were rejected with a final tally of zero for every option: nobody voted. A proposal votes for only 4 hours (1 hour if expedited), so people miss it. And a quick community question has no home at all: off-chain polls are cheap to fake, while a poll that counts one vote per account is only as honest as the check on who signed it.
@@ -100,20 +102,33 @@ QoreChain kits used: `@qorechain/sdk` (governance messages, address conversion, 
 ## 6. Checks we ran
 
 - **Contracts (29 tests, plus the template's 2 for Counter):** every rule of `PqcGate` (length, size, reserved prefix, no key, key without proof of possession, wrong algorithm, a rotated key, a forged signature, a reverting or inactive precompile), the signed texts against shared vectors, and every rule of `Polls` (shape, limits, replay, expiry, closed poll, bad option, replacement). The precompiles are replaced on Hardhat by test doubles installed at `0x…0a01`/`0x…0a02`; the verify double answers true only for inputs a real ML-DSA-87 verification (`@qorechain/pqc`) accepted first.
-- **Web (34 tests):** the same text vectors, the QoreX wrapper against a fake provider, governance message encoding round trips, the tally rules, stake-at-height reads (including the fallback when the node no longer keeps that height), poll results and every refusal message.
+- **Web (51 tests):** the rule rows (each row's own denominator, tiny votes never shown as 0%, expedited threshold, the chain's verdict for closed proposals), the poll receipt rebuilt from a transaction, explorer links, the landing numbers, the poll form limits, the same text vectors, the QoreX wrapper against a fake provider, governance message encoding round trips, the tally rules, stake-at-height reads (including the fallback when the node no longer keeps that height), poll results and every refusal message.
 
 ## 7. What it doesn't do yet
 
 - The post-quantum precompiles exist on the QoreChain testnet only; mainnet needs a chain upgrade and a governance vote first.
 - Poll votes need a QoreX account imported from MetaMask (coin type 60) for the EVM lane.
 - Stake weights are computed in the browser from REST: QoreChain has no staking precompile, so the contract counts accounts, not stake. When the node no longer keeps the snapshot height, results say so and use the current stake.
-- The web bundle is large (about 830 kB gzip) because the SDK ships every QoreChain message type.
+- The web bundle is large (about 860 kB gzip) because the SDK ships every QoreChain message type.
 
 ## 8. Sources and credits
 
 - QoreChain: `create-qorechain-dapp` templates, `@qorechain/sdk`, `@qorechain/evm`, `@qorechain/qorex-rainbowkit`, `@qorechain/pqc`, and the precompile interface documented in `qorechain-core`.
 - Hardhat, viem, wagmi, RainbowKit, React, React Router, Vite, Vitest, TanStack Query.
 - Tally rules follow the Cosmos SDK `x/gov` module.
+
+### Look
+
+The interface is built with Tailwind CSS (through its Vite plugin) on a calm, architectural look: near-black ink on white and soft greys, hairline rules and pill buttons. The look is adapted from “Handshake — Residential Architects”, a reference design. No content, imagery or layout was taken from it.
+
+| What | Licence |
+|---|---|
+| Inter, self-hosted through `@fontsource-variable/inter` | SIL Open Font License 1.1 (fonts); MIT (packaging) |
+| Lucide icons (`lucide-react`) | ISC |
+| Tailwind CSS (`tailwindcss`, `@tailwindcss/vite`) | MIT |
+| Radix Primitives (`@radix-ui/react-dialog`, for the proposal confirmation) | MIT |
+
+Every text and interface colour pair was checked against WCAG 2.2 AA with a script. The reference design's light grey `#9a9a9a` and `#6b6b6b` on the darker panel fail as text, so text uses `#666666`; the lighter grey is kept for decoration only. Status is always an icon plus words, never colour alone, and the vote colours carry a gap, a hatch for “No with veto” and a text label.
 
 ## 9. Licence
 

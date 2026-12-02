@@ -7,6 +7,7 @@ import { ProposalDetail } from "../features/proposals/ProposalDetail";
 import { ProposalsPage } from "../features/proposals/ProposalsPage";
 import { ProposePage } from "../features/propose/ProposePage";
 import { Layout } from "./Layout";
+import { NotFound } from "./NotFound";
 
 export function App() {
   return (
@@ -19,7 +20,7 @@ export function App() {
           <Route path="polls" element={<PollsPage />} />
           <Route path="polls/new" element={<CreatePoll />} />
           <Route path="polls/:id" element={<PollDetail />} />
-          <Route path="*" element={<p>This page doesn't exist.</p>} />
+          <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
     </BrowserRouter>

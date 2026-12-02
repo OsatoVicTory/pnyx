@@ -18,6 +18,9 @@ export interface Proposal {
   expedited: boolean;
   failedReason: string;
   finalTally: Tally | null;
+  proposer: string;
+  submitTime: string | null;
+  votingStartTime: string | null;
 }
 
 export interface TallyParams {
@@ -45,6 +48,9 @@ interface RawProposal {
   expedited?: boolean;
   failed_reason?: string;
   final_tally_result?: RawTally | null;
+  proposer?: string;
+  submit_time?: string | null;
+  voting_start_time?: string | null;
 }
 
 export function parseTally(t: RawTally | null | undefined): Tally | null {
@@ -68,6 +74,9 @@ export function parseProposal(p: RawProposal): Proposal {
     expedited: p.expedited === true,
     failedReason: p.failed_reason ?? "",
     finalTally: parseTally(p.final_tally_result),
+    proposer: p.proposer ?? "",
+    submitTime: p.submit_time ?? null,
+    votingStartTime: p.voting_start_time ?? null,
   };
 }
 
@@ -108,4 +117,24 @@ export async function tallyParams(): Promise<TallyParams> {
     vetoThreshold: Number(p.veto_threshold),
     expeditedThreshold: Number(p.expedited_threshold ?? p.threshold),
   };
+}
+
+export interface VotingPeriods {
+  /** Seconds a proposal is open for voting. */
+  votingSeconds: number;
+  /** Seconds an expedited proposal is open. */
+  expeditedSeconds: number;
+}
+
+function seconds(s: string | undefined): number {
+  const n = Number((s ?? "").replace(/s$/, ""));
+  return Number.isFinite(n) ? n : 0;
+}
+
+/** How long voting lasts, read from the same governance settings. */
+export async function votingPeriods(): Promise<VotingPeriods> {
+  const body = await restGet<{ params?: { voting_period?: string; expedited_voting_period?: string } }>(
+    "/cosmos/gov/v1/params/tallying",
+  );
+  return { votingSeconds: seconds(body.params?.voting_period), expeditedSeconds: seconds(body.params?.expedited_voting_period) };
 }

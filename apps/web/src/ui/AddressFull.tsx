@@ -2,7 +2,7 @@
 export function AddressFull({ address }: { address: string }) {
   const groups = address.match(/.{1,4}/g) ?? [address];
   return (
-    <code className="address" title={address}>
+    <code className="address break-all text-[13px] text-ink" title={address}>
       {groups.join(" ")}
     </code>
   );

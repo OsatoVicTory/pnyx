@@ -23,8 +23,10 @@ export async function castPollVote(opts: {
   nativeAddress: string;
   pollId: bigint;
   option: bigint;
+  /** Called once QoreX has signed, before the second prompt (sending). */
+  onSigned?: () => void;
 }): Promise<`0x${string}`> {
-  const { publicClient, walletClient, nativeAddress, pollId, option } = opts;
+  const { publicClient, walletClient, nativeAddress, pollId, option, onSigned } = opts;
   const voter = walletClient.account?.address;
   if (!voter) throw new NotEligibleError("Connect QoreX on the EVM side first.");
   if (evmToQor(voter) !== nativeAddress) {
@@ -39,6 +41,7 @@ export async function castPollVote(opts: {
   const block = await publicClient.getBlock();
   const vote = prepareVote(pollId, option, voter, block.timestamp);
   const signature = await signText(nativeAddress, vote.text);
+  onSigned?.();
   const { request } = await publicClient.simulateContract({
     address: POLLS_ADDRESS,
     abi: pollsAbi,
