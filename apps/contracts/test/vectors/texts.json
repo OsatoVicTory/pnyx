@@ -1,0 +1,35 @@
+{
+  "description": "Poll vote texts: pnyx-v1|poll|<chainId>|<polls>|<pollId>|<option>|<voter>|<nonce>|<expiry>",
+  "pollVote": [
+    {
+      "chainId": "9800",
+      "polls": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "pollId": "1",
+      "option": "0",
+      "voter": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "nonce": "0",
+      "expiry": "1764633600",
+      "text": "pnyx-v1|poll|9800|0x5fbdb2315678afecb367f032d93f642f64180aa3|1|0|0x70997970c51812dc3a010c7d01b50e0d17dc79c8|0|1764633600"
+    },
+    {
+      "chainId": "9800",
+      "polls": "0xABCDEFabcdef0123456789ABCDEF0123456789ab",
+      "pollId": "42",
+      "option": "7",
+      "voter": "0x0000000000000000000000000000000000000001",
+      "nonce": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "expiry": "1",
+      "text": "pnyx-v1|poll|9800|0xabcdefabcdef0123456789abcdef0123456789ab|42|7|0x0000000000000000000000000000000000000001|115792089237316195423570985008687907853269984665640564039457584007913129639935|1"
+    },
+    {
+      "chainId": "31337",
+      "polls": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "pollId": "1000000",
+      "option": "3",
+      "voter": "0xFFfFfFffFFfffFFfFFfFFFFFffFFFffffFfFFFfF",
+      "nonce": "98765432101234567890",
+      "expiry": "4102444800",
+      "text": "pnyx-v1|poll|31337|0xe7f1725e7734ce288f8367e1bb143e90bb3f0512|1000000|3|0xffffffffffffffffffffffffffffffffffffffff|98765432101234567890|4102444800"
+    }
+  ]
+}
